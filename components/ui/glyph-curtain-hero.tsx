@@ -282,14 +282,13 @@ const css =
   ".gch-nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--gch-g) 0}" +
   ".gch-navl{display:flex;align-items:center;gap:clamp(14px,3vw,40px);min-width:0}" +
   ".gch-brand{font-family:" + MONO + ";font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap}" +
-  ".gch-brand a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}" +
-  ".gch-brand a:hover{text-decoration:underline;text-underline-offset:4px}" +
+  ".gch-brand a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gch-line);color:var(--gch-ink);font:400 12px/1 " + MONO + ";letter-spacing:0;padding:9px 10px;border-radius:2px;text-decoration:none;transition:border-color .2s ease}" +
   ".gch-links{display:flex;gap:18px;margin:0;padding:0;list-style:none;font-family:" + MONO + ";font-size:12px;color:var(--gch-soft)}" +
   ".gch-links li{white-space:nowrap}" +
   ".gch-cta{appearance:none;border:0;cursor:pointer;background:var(--gch-ink);color:var(--gch-paper);font:500 13px/1 'Newsreader',ui-serif,Georgia,serif;padding:9px 13px;border-radius:2px;white-space:nowrap}" +
   ".gch-navr{display:flex;align-items:center;gap:12px}" +
   ".gch-sound{appearance:none;cursor:pointer;background:transparent;border:1px solid var(--gch-line);color:var(--gch-ink);font:400 12px/1 " + MONO + ";padding:9px 10px;border-radius:2px;white-space:nowrap;transition:border-color .2s ease}" +
-  ".gch-sound:hover{border-color:var(--gch-ink)}" +
+  ".gch-brand a:hover,.gch-sound:hover{border-color:var(--gch-ink)}" +
   ".gch-brand a:focus-visible,.gch-cta:focus-visible,.gch-sound:focus-visible,.gch-card:focus-visible{outline:2px solid var(--gch-ink);outline-offset:3px}" +
   ".gch-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) var(--gch-stage) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:'prev stage next' 'text stage caption';column-gap:clamp(20px,3vw,56px);padding:0 var(--gch-g) clamp(28px,6svh,64px)}" +
   ".gch-stage{grid-area:stage;position:relative;min-height:clamp(380px,72svh,820px)}" +
@@ -339,7 +338,7 @@ export default function GlyphCurtainHero({
   const [index, setIndex] = React.useState(() => wrap(initialIndex))
   const [textIn, setTextIn] = React.useState(true)
   /** Locked until the browser sees a click, tap or key press; hovering does not count as one. */
-  const [sound, setSound] = React.useState<"locked" | "on" | "off">("locked")
+  const [soundBlocked, setSoundBlocked] = React.useState(true)
   const dest = destinations[index]
   const prev = destinations[wrap(index - 1)]
   const next = destinations[wrap(index + 1)]
@@ -369,7 +368,6 @@ export default function GlyphCurtainHero({
     h: 0,
     timers: [] as number[],
     audio: null as CurtainAudio | null,
-    muted: false,
   })
 
   const filterId = "gch-mb-" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
@@ -562,13 +560,12 @@ export default function GlyphCurtainHero({
     }
     raf = requestAnimationFrame(tick)
 
-    // Any first gesture on the page unlocks sound. The sound button is left out:
-    // it unlocks itself on click, and would otherwise mute what it just enabled.
-    const audio = createCurtainAudio(() => setSound((v) => (v === "locked" ? "on" : v)))
+    // Sound is always on. It starts now where the browser allows it, otherwise at
+    // the first click, tap or key press anywhere on the page.
+    const audio = createCurtainAudio(() => setSoundBlocked(false))
     s.audio = audio
-    const unlock = (e: Event) => {
-      if (!(e.target as Element).closest?.("[data-gch-sound]")) audio.unlock()
-    }
+    const unlock = () => audio.unlock()
+    unlock()
     const gestures = ["pointerdown", "pointerup", "touchend", "keydown"]
     for (const g of gestures) window.addEventListener(g, unlock)
 
@@ -590,7 +587,7 @@ export default function GlyphCurtainHero({
         from = null
         return
       }
-      if (from && !s.muted) {
+      if (from) {
         const hits = crossedStrands(s.strands, from.x, from.y, x, y)
         const speed = Math.hypot(x - from.x, y - from.y) / Math.max(8, e.timeStamp - from.t)
         if (hits.length) audio.play(hits, s.strands.length, speed, s.dest.voice)
@@ -717,15 +714,6 @@ export default function GlyphCurtainHero({
     else if (e.key === "ArrowLeft") go(-1)
   }
 
-  const toggleSound = () => {
-    if (sound === "locked") {
-      sim.current.audio?.unlock()
-      return
-    }
-    sim.current.muted = sound === "on"
-    setSound(sound === "on" ? "off" : "on")
-  }
-
   const words = dest.headline.split(" ")
   const cap = dest.caption.split(" ")
   let n = 0
@@ -760,9 +748,11 @@ export default function GlyphCurtainHero({
           </ul>
         </div>
         <div className="gch-navr">
-          <button type="button" className="gch-sound" data-gch-sound onClick={toggleSound}>
-            {sound === "locked" ? "Enable sound" : sound === "on" ? "Mute sound" : "Unmute sound"}
-          </button>
+          {soundBlocked && (
+            <button type="button" className="gch-sound" data-gch-sound onClick={() => sim.current.audio?.unlock()}>
+              Click for sound
+            </button>
+          )}
           <button type="button" className="gch-cta" onClick={onCta}>
             {cta}
           </button>
