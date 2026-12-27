@@ -1,10 +1,15 @@
 "use client"
 
-/* eslint-disable @next/next/no-img-element -- roof images are remote, pre-sized webp */
+/* eslint-disable @next/next/no-img-element -- roof images are small, pre-sized webp */
 
 import * as React from "react"
 
-import { createCurtainAudio, crossedStrands, type CurtainAudio } from "./glyph-curtain-sound"
+import { createCurtainAudio, crossedStrands, type CurtainAudio, type CurtainVoice, VOICES } from "./glyph-curtain-sound"
+import chinaRoof from "./roofs/china.webp"
+import japanRoof from "./roofs/japan.webp"
+import kazakhstanRoof from "./roofs/kazakhstan.webp"
+import russiaRoof from "./roofs/russia.webp"
+import vietnamRoof from "./roofs/vietnam.webp"
 
 /**
  * Glyph Curtain Hero — a travel hero where an illustrated roof hangs a curtain
@@ -20,7 +25,9 @@ import { createCurtainAudio, crossedStrands, type CurtainAudio } from "./glyph-c
  * Under prefers-reduced-motion the strings hang still and destinations change
  * in place.
  *
- * Brushing the strings with the pointer chimes them (see glyph-curtain-sound).
+ * Brushing the strings with the pointer plays them, each place on its own
+ * instrument (see glyph-curtain-sound). The roofs are drawn by
+ * scripts/draw-roofs.mjs.
  */
 
 export interface GlyphCurtainDestination {
@@ -36,6 +43,8 @@ export interface GlyphCurtainDestination {
   glyphs: string
   /** Canvas font family for the strings. */
   glyphFont: string
+  /** The instrument the strings play. Defaults to a small chime. */
+  voice?: CurtainVoice
   roof: {
     src: string
     /** Intrinsic pixel size of the image. */
@@ -68,10 +77,11 @@ export interface GlyphCurtainHeroProps {
 const FONT_HREF =
   "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Serif+JP:wght@600&display=swap"
 
-const IMG = "https://kedhar-components.pages.dev/glyph-curtain-hero/"
 const CJK_SC = "'Noto Serif SC', 'Songti SC', 'SimSun', serif"
 const CJK_JP = "'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif"
 const MONO = "'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace"
+
+const size = ({ src, width, height }: { src: string; width: number; height: number }) => ({ src, width, height })
 
 export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
   {
@@ -82,7 +92,8 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     caption: "Drift past lantern-lit shophouses, climb green terraces, and eat where the market wakes up.",
     glyphs: "dòng sông xanh chảy qua cánh đồng lúa chín, đèn lồng đỏ treo trên phố cổ, mưa chiều rơi trên mái ngói, con đò nhỏ chờ ở bến, tiếng chuông chùa vọng xa, chợ sớm thơm mùi cà phê và bánh mì nóng ",
     glyphFont: MONO,
-    roof: { src: IMG + "vietnam.webp", width: 1280, height: 314, scale: 0.92, eave: 0.97, span: 0.8 },
+    voice: VOICES.bamboo,
+    roof: { ...size(vietnamRoof), scale: 1, eave: 0.98, span: 0.72 },
   },
   {
     name: "China",
@@ -92,7 +103,8 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     caption: "Walk palace courtyards at dawn, sip from the hill farms, and read a thousand years of ink.",
     glyphs: "山高水长春风化雨静水流深千里之行始于足下知音难觅高山流水一叶知秋落花流水青山绿水日出而作日落而息云开月明海阔天空风和日丽鸟语花香细水长流一路平安",
     glyphFont: CJK_SC,
-    roof: { src: IMG + "china.webp", width: 1280, height: 531, scale: 1, eave: 0.985, span: 0.74 },
+    voice: VOICES.guzheng,
+    roof: { ...size(chinaRoof), scale: 1, eave: 0.98, span: 0.7 },
   },
   {
     name: "Japan",
@@ -102,7 +114,8 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     caption: "Cross mossy stones to the temple bell, and stay where the bath is hot and the hour is slow.",
     glyphs: "木漏れ日の中を歩くと静かな寺の鐘が遠くで鳴る苔むした石段を上り朱色の門をくぐる湯気の向こうに山が見え季節ごとに手仕事が生まれる一期一会の旅心に残る風景をゆっくりと",
     glyphFont: CJK_JP,
-    roof: { src: IMG + "japan.webp", width: 1280, height: 363, scale: 0.78, eave: 0.98, span: 0.86 },
+    voice: VOICES.templeBell,
+    roof: { ...size(japanRoof), scale: 0.92, eave: 0.98, span: 0.8 },
   },
   {
     name: "Kazakhstan",
@@ -112,7 +125,8 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     caption: "Ride out past the last road, sleep under a crown of poles, and wake to horses at the door.",
     glyphs: "ұлы дала кең жайлау жел соғады киіз үйдің шаңырағынан көк аспан көрінеді жылқылар таңертең келеді жолың болсын қош келдіңіз ",
     glyphFont: MONO,
-    roof: { src: IMG + "kazakhstan.webp", width: 1280, height: 534, scale: 0.68, eave: 0.97, span: 0.9 },
+    voice: VOICES.dombra,
+    roof: { ...size(kazakhstanRoof), scale: 0.8, eave: 0.87, span: 0.84 },
   },
   {
     name: "Russia",
@@ -122,7 +136,8 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     caption: "Take the slow train north to painted wooden houses, river ice and a samovar always on.",
     glyphs: "берёзы у реки резной деревянный дом долгая снежная зима тёплый чай из самовара тихая река подо льдом поезд идёт на север дорога домой ",
     glyphFont: MONO,
-    roof: { src: IMG + "russia.webp", width: 1280, height: 815, scale: 0.6, eave: 0.98, span: 0.74 },
+    voice: VOICES.balalaika,
+    roof: { ...size(russiaRoof), scale: 0.7, eave: 0.95, span: 0.7 },
   },
 ]
 
@@ -562,7 +577,7 @@ export default function GlyphCurtainHero({
       if (from && !s.muted) {
         const hits = crossedStrands(s.strands, from.x, from.y, x, y)
         const speed = Math.hypot(x - from.x, y - from.y) / Math.max(8, e.timeStamp - from.t)
-        if (hits.length) audio.play(hits, s.strands.length, speed)
+        if (hits.length) audio.play(hits, s.strands.length, speed, s.dest.voice)
       }
       from = { x, y, t: e.timeStamp }
     }
