@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  // GitHub Pages serves the site from /<repo>; the deploy workflow sets this.
+  basePath: process.env.PAGES_BASE_PATH,
   turbopack: {
     rules: {
       "*.css": {
