@@ -10,12 +10,12 @@ Click once to turn the sound on, then sweep across the strings. Low notes are on
 
 | Country | Script | Sound |
 | --- | --- | --- |
+| India | Hindi | Sitar |
 | Vietnam | Vietnamese | Bamboo xylophone |
 | China | Chinese | Zither |
 | Japan | Japanese | Temple bell |
 | Kazakhstan | Kazakh | Dombra lute |
 | Russia | Russian | Balalaika |
-| India | Hindi | Sitar |
 
 ## Run
 

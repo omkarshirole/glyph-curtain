@@ -87,6 +87,17 @@ const size = ({ src, width, height }: { src: string; width: number; height: numb
 
 export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
   {
+    name: "India",
+    word: "अपनापन",
+    gloss: "(Apnapan) The warmth that makes you family",
+    headline: "rose palaces, marigold mornings, and music in every lane",
+    caption: "Wake to temple bells, drink chai by the river steps, and watch kites fill the evening sky.",
+    glyphs: "गुलाबी महल की छत पर शाम उतरती है, नदी किनारे दीप जलते हैं, गेंदे के फूल और गरम चाय, सितार की धुन गलियों में बहती है, पतंग उड़े नीले आसमान में, घर आए मेहमान का स्वागत है ",
+    glyphFont: DEVANAGARI,
+    voice: VOICES.sitar,
+    roof: { ...size(indiaRoof), scale: 0.86, eave: 0.98, span: 0.76 },
+  },
+  {
     name: "Vietnam",
     word: "Quê nhà",
     gloss: "(kweh nyah) The place that raised you",
@@ -140,17 +151,6 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     glyphFont: MONO,
     voice: VOICES.balalaika,
     roof: { ...size(russiaRoof), scale: 0.7, eave: 0.95, span: 0.7 },
-  },
-  {
-    name: "India",
-    word: "अपनापन",
-    gloss: "(Apnapan) The warmth that makes you family",
-    headline: "rose palaces, marigold mornings, and music in every lane",
-    caption: "Wake to temple bells, drink chai by the river steps, and watch kites fill the evening sky.",
-    glyphs: "गुलाबी महल की छत पर शाम उतरती है, नदी किनारे दीप जलते हैं, गेंदे के फूल और गरम चाय, सितार की धुन गलियों में बहती है, पतंग उड़े नीले आसमान में, घर आए मेहमान का स्वागत है ",
-    glyphFont: DEVANAGARI,
-    voice: VOICES.sitar,
-    roof: { ...size(indiaRoof), scale: 0.86, eave: 0.98, span: 0.76 },
   },
 ]
 
@@ -324,7 +324,7 @@ const ENTER_MS = 560
 
 export default function GlyphCurtainHero({
   destinations = DEFAULT_DESTINATIONS,
-  initialIndex = 1,
+  initialIndex = 0,
   brand = "glyph-curtain",
   links = ["Home", "Destinations", "Journal"],
   cta = "Plan a trip",
