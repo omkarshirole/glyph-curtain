@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "glyph-curtain",
-  description: "A travel hero with a curtain of script that parts and plays as you brush through it.",
+  description: "Sweep your cursor through a curtain of script and play it like an instrument. Five countries, five roofs, five sounds.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
