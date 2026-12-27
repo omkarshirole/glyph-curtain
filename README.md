@@ -27,7 +27,3 @@ export default function Page() {
 - `components/ui/glyph-curtain-sound.ts`: the chimes, made with the Web Audio API. There are no audio files.
 
 `npm test`, `npm run lint` and `npm run build` check the project. Every push to `main` deploys it to GitHub Pages.
-
-## Credits
-
-Based on [Glyph Curtain Hero by @kedhareswer](https://21st.dev/@kedhareswer/components/glyph-curtain-hero). The roof images load from the author's site.

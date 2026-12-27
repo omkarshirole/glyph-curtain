@@ -21,9 +21,6 @@ import { createCurtainAudio, crossedStrands, type CurtainAudio } from "./glyph-c
  * in place.
  *
  * Brushing the strings with the pointer chimes them (see glyph-curtain-sound).
- *
- * The roof illustrations come from the catalog site and were generated with
- * ChatGPT.
  */
 
 export interface GlyphCurtainDestination {
