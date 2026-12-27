@@ -23,7 +23,3 @@ Click once to turn the sound on, then sweep across the strings. Low notes are on
 npm install
 npm run dev
 ```
-
-Then open http://localhost:3000.
-
-Built with Next.js, React, TypeScript and Tailwind CSS. [MIT license](LICENSE).
