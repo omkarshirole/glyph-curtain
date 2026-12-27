@@ -6,6 +6,7 @@ import * as React from "react"
 
 import { createCurtainAudio, crossedStrands, type CurtainAudio, type CurtainVoice, VOICES } from "./glyph-curtain-sound"
 import chinaRoof from "./roofs/china.webp"
+import indiaRoof from "./roofs/india.webp"
 import japanRoof from "./roofs/japan.webp"
 import kazakhstanRoof from "./roofs/kazakhstan.webp"
 import russiaRoof from "./roofs/russia.webp"
@@ -62,7 +63,7 @@ export interface GlyphCurtainDestination {
 export interface GlyphCurtainHeroProps {
   destinations?: GlyphCurtainDestination[]
   initialIndex?: number
-  brand?: string
+  brand?: React.ReactNode
   links?: string[]
   cta?: string
   onCta?: () => void
@@ -75,10 +76,11 @@ export interface GlyphCurtainHeroProps {
 }
 
 const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Serif+JP:wght@600&display=swap"
+  "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+Devanagari:wght@600&display=swap"
 
 const CJK_SC = "'Noto Serif SC', 'Songti SC', 'SimSun', serif"
 const CJK_JP = "'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif"
+const DEVANAGARI = "'Noto Serif Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', serif"
 const MONO = "'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace"
 
 const size = ({ src, width, height }: { src: string; width: number; height: number }) => ({ src, width, height })
@@ -139,6 +141,17 @@ export const DEFAULT_DESTINATIONS: GlyphCurtainDestination[] = [
     voice: VOICES.balalaika,
     roof: { ...size(russiaRoof), scale: 0.7, eave: 0.95, span: 0.7 },
   },
+  {
+    name: "India",
+    word: "अपनापन",
+    gloss: "(Apnapan) The warmth that makes you family",
+    headline: "rose palaces, marigold mornings, and music in every lane",
+    caption: "Wake to temple bells, drink chai by the river steps, and watch kites fill the evening sky.",
+    glyphs: "गुलाबी महल की छत पर शाम उतरती है, नदी किनारे दीप जलते हैं, गेंदे के फूल और गरम चाय, सितार की धुन गलियों में बहती है, पतंग उड़े नीले आसमान में, घर आए मेहमान का स्वागत है ",
+    glyphFont: DEVANAGARI,
+    voice: VOICES.sitar,
+    roof: { ...size(indiaRoof), scale: 0.86, eave: 0.98, span: 0.76 },
+  },
 ]
 
 // #region physics
@@ -170,7 +183,8 @@ export interface Pointer {
 }
 
 export function makeStrands(cols: number, rows: number, left: number, width: number, top: number, seg: number, text: string): Strand[] {
-  const glyphs = Array.from(text)
+  // whole letters: Devanagari vowel signs stay with their consonant
+  const glyphs = Array.from(new Intl.Segmenter().segment(text), (s) => s.segment)
   const out: Strand[] = []
   for (let c = 0; c < cols; c++) {
     const ax = cols === 1 ? left + width / 2 : left + (width * c) / (cols - 1)
@@ -266,15 +280,17 @@ const css =
   ".gch-root img{max-width:none}" +
   ".gch-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}" +
   ".gch-nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--gch-g) 0}" +
-  ".gch-navl{display:flex;align-items:baseline;gap:clamp(14px,3vw,40px);min-width:0}" +
+  ".gch-navl{display:flex;align-items:center;gap:clamp(14px,3vw,40px);min-width:0}" +
   ".gch-brand{font-family:" + MONO + ";font-size:13px;font-weight:500;letter-spacing:.02em;white-space:nowrap}" +
+  ".gch-brand a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}" +
+  ".gch-brand a:hover{text-decoration:underline;text-underline-offset:4px}" +
   ".gch-links{display:flex;gap:18px;margin:0;padding:0;list-style:none;font-family:" + MONO + ";font-size:12px;color:var(--gch-soft)}" +
   ".gch-links li{white-space:nowrap}" +
   ".gch-cta{appearance:none;border:0;cursor:pointer;background:var(--gch-ink);color:var(--gch-paper);font:500 13px/1 'Newsreader',ui-serif,Georgia,serif;padding:9px 13px;border-radius:2px;white-space:nowrap}" +
   ".gch-navr{display:flex;align-items:center;gap:12px}" +
   ".gch-sound{appearance:none;cursor:pointer;background:transparent;border:1px solid var(--gch-line);color:var(--gch-ink);font:400 12px/1 " + MONO + ";padding:9px 10px;border-radius:2px;white-space:nowrap;transition:border-color .2s ease}" +
   ".gch-sound:hover{border-color:var(--gch-ink)}" +
-  ".gch-cta:focus-visible,.gch-sound:focus-visible,.gch-card:focus-visible{outline:2px solid var(--gch-ink);outline-offset:3px}" +
+  ".gch-brand a:focus-visible,.gch-cta:focus-visible,.gch-sound:focus-visible,.gch-card:focus-visible{outline:2px solid var(--gch-ink);outline-offset:3px}" +
   ".gch-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) var(--gch-stage) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:'prev stage next' 'text stage caption';column-gap:clamp(20px,3vw,56px);padding:0 var(--gch-g) clamp(28px,6svh,64px)}" +
   ".gch-stage{grid-area:stage;position:relative;min-height:clamp(380px,72svh,820px)}" +
   ".gch-roof{position:absolute;left:50%;top:clamp(28px,7svh,72px);z-index:1;will-change:transform}" +
@@ -309,7 +325,7 @@ const ENTER_MS = 560
 export default function GlyphCurtainHero({
   destinations = DEFAULT_DESTINATIONS,
   initialIndex = 1,
-  brand = "Eaves & Ink",
+  brand = "glyph-curtain",
   links = ["Home", "Destinations", "Journal"],
   cta = "Plan a trip",
   onCta,

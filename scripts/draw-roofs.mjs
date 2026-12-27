@@ -1,4 +1,4 @@
-// Draws the five roof illustrations and saves them as WebP. Run: npm run roofs
+// Draws the six roof illustrations and saves them as WebP. Run: npm run roofs
 import { mkdirSync } from "node:fs"
 import sharp from "sharp"
 
@@ -334,10 +334,87 @@ function russia() {
   g += dot(CX, 72, 34, teal, `stroke="${dark(teal, 0.65)}" stroke-width="4"`) + dot(CX, 72, 21, cream) + dot(CX, 72, 10, "#a8322a")
   return { art: g, h: 704 }
 }
+
+/** A palace pavilion: ribbed onion domes, arcades and a deep stone eave in rose sandstone. */
+function india() {
+  const [rose, cream, gold, blue] = ["#d2705a", "#f6e6c8", "#dba640", "#1f5f73"]
+  const ink = dark(rose, 0.68)
+  /** A dome of radius r on base y: gores lit from the left, cream ribs, lotus collar and gold finial. */
+  const dome = (cx, y, r, h, gores) => {
+    const side = Array.from({ length: 31 }, (_, i) => {
+      const [t, u] = [i / 30, 1 - i / 30]
+      return [r * (0.84 * u ** 3 + 3.75 * u * u * t + 1.35 * u * t * t), y - h * (1.35 * u * u * t + 2.16 * u * t * t + t ** 3)]
+    })
+    const at = (k) => side.map(([w, v]) => [cx + w * Math.sin((k * Math.PI) / 2), v])
+    let g = ""
+    for (let i = 0; i < gores; i++) {
+      const [a, b] = [(2 * i) / gores - 1, (2 * (i + 1)) / gores - 1]
+      const tone = (a + b) / 2 + 0.35
+      g += poly([...at(a), ...at(b).reverse()], tone < 0 ? light(rose, 0.3 + tone * 0.25) : dark(rose, tone * 0.32))
+    }
+    for (let i = 1; i < gores; i++) g += line(at((2 * i) / gores - 1), cream, r * 0.03, 'opacity=".85"')
+    g += line([...at(-1), ...at(1).reverse()], ink, 4)
+    for (let i = -4; i <= 4; i++) {
+      const [x, w] = [cx + i * r * 0.2, r * 0.11]
+      g += `<path d="M${f(x - w)} ${f(y + 2)}Q${f(x - w)} ${f(y - r * 0.2)} ${f(x)} ${f(y - r * 0.29)}Q${f(x + w)} ${f(y - r * 0.2)} ${f(x + w)} ${f(y + 2)}Z" fill="${cream}" stroke="${ink}" stroke-width="2"/>`
+    }
+    const top = y - h
+    const q = r * 0.1
+    const rim = `stroke="${dark(gold, 0.65)}" stroke-width="2.5"`
+    g += poly([[cx - q * 1.9, top + q * 1.6], [cx, top - q * 0.4], [cx + q * 1.9, top + q * 1.6]], gold, rim)
+    g += dot(cx, top - q * 0.6, q * 1.05, gold, rim) + dot(cx, top - q * 2.3, q * 0.75, gold, rim) + poly([[cx - q * 0.4, top - q * 2.9], [cx, top - q * 5.4], [cx + q * 0.4, top - q * 2.9]], gold, rim)
+    return g + dot(cx - q * 0.35, top - q * 0.9, q * 0.28, light(gold, 0.8))
+  }
+  /** A scalloped arch standing on y, w wide and h tall. */
+  const arch = (x, y, w, h, fill, edge, sw) => {
+    const [l, spring] = [x - w / 2, y - h * 0.55]
+    return `<path d="M${f(l)} ${f(y)}V${f(spring)}q${f(w * 0.02)} ${f(-h * 0.17)} ${f(w * 0.17)} ${f(-h * 0.18)}q${f(w * 0.05)} ${f(-h * 0.16)} ${f(w * 0.33)} ${f(-h * 0.27)}q${f(w * 0.28)} ${f(h * 0.11)} ${f(w * 0.33)} ${f(h * 0.27)}q${f(w * 0.15)} ${f(h * 0.01)} ${f(w * 0.17)} ${f(h * 0.18)}V${f(y)}Z" fill="${fill}" stroke="${edge}" stroke-width="${sw}"/>`
+  }
+  /** A sloping stone eave from half width a at y to half width b at y + h. */
+  const chhajja = (cx, y, a, b, h, seams) => {
+    let g = poly([[cx - a, y], [cx + a, y], [cx + b, y + h], [cx - b, y + h]], light(rose, 0.22), `stroke="${ink}" stroke-width="3"`)
+    for (let i = 1; i < seams; i++) {
+      const k = (2 * i) / seams - 1
+      g += line([[cx + k * a, y + 2], [cx + k * b, y + h - 2]], dark(rose, 0.25), 2, 'opacity=".6"')
+    }
+    return g + rect(cx - b, y + h - 2, b * 2, 9, cream, `stroke="${ink}" stroke-width="2.5"`)
+  }
+  const stone = (x, y, w, h, c = rose) => rect(x, y, w, h, c, `stroke="${ink}" stroke-width="3"`)
+  const marigold = (x, y, w, h, a, b) => {
+    let g = ""
+    for (let i = 0; i < 8; i++) g += dot(x + Math.cos((i * Math.PI) / 4) * h * 0.19, y + Math.sin((i * Math.PI) / 4) * h * 0.19, h * 0.11, a)
+    return g + dot(x, y, h * 0.12, b) + (x + w < CX + 505 ? poly([[x + w / 2 - 6, y], [x + w / 2, y - 6], [x + w / 2 + 6, y], [x + w / 2, y + 6]], a) : "")
+  }
+
+  // drum and great dome
+  let g = dome(CX, 316, 178, 210, 14) + stone(CX - 176, 314, 352, 96)
+  for (let i = -3; i <= 3; i++) g += arch(CX + i * 48, 400, 34, 74, i % 2 ? dark(blue, 0.45) : blue, cream, 4)
+  g += chhajja(CX, 304, 158, 196, 12, 18)
+  // the two kiosks
+  for (const d of [-1, 1]) {
+    const x = CX + d * 352
+    g += dome(x, 266, 78, 100, 9) + rect(x - 74, 286, 148, 122, dark(blue, 0.5))
+    g += arch(x, 408, 62, 104, light(blue, 0.12), cream, 4)
+    for (const c of [-66, -38, 38, 66]) g += stone(x + c - 7, 286, 14, 122, light(rose, 0.18)) + stone(x + c - 10, 286, 20, 9, cream)
+    g += chhajja(x, 260, 78, 108, 20, 10)
+  }
+  // parapet: merlons over a blind arcade
+  for (let i = -16; i <= 16; i++) g += `<path d="M${CX + i * 30 - 13} 424V406Q${CX + i * 30 - 12} 394 ${CX + i * 30} 384Q${CX + i * 30 + 12} 394 ${CX + i * 30 + 13} 406V424Z" fill="${light(rose, 0.25)}" stroke="${ink}" stroke-width="2.5"/>`
+  g += stone(CX - 500, 420, 1000, 70) + rect(CX - 498, 422, 996, 8, cream)
+  for (let i = -11; i <= 11; i++) g += arch(CX + i * 43, 484, 29, 48, i % 2 ? dark(rose, 0.3) : blue, cream, 3)
+  // corner pinnacles
+  for (const d of [-1, 1]) g += stone(CX + d * 500 - 13, 372, 26, 118, light(rose, 0.15)) + dome(CX + d * 500, 372, 19, 34, 4)
+  // eave on carved brackets, over the beam
+  g += rect(CX - 496, 520, 992, 40, dark(rose, 0.72))
+  for (let i = -13; i <= 13; i++) g += `<path d="M${CX + i * 37 - 7} 522H${CX + i * 37 + 7}V556H${CX + i * 37 - 3}Q${CX + i * 37 + 1} 540 ${CX + i * 37 - 7} 534Z" fill="${light(rose, 0.12)}" stroke="${ink}" stroke-width="2"/>`
+  g += chhajja(CX, 488, 512, 584, 34, 40)
+  g += beam(556, 1010, 40, "#7c2f3c", gold, cream, marigold)
+  return { art: g, h: 600 }
+}
 // #endregion roofs
 
 mkdirSync(OUT, { recursive: true })
-for (const draw of [vietnam, china, japan, kazakhstan, russia]) {
+for (const draw of [vietnam, china, japan, kazakhstan, russia, india]) {
   seed = 7
   const { art, h } = draw()
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}">${art}</svg>`

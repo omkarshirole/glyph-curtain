@@ -44,6 +44,8 @@ export const VOICES = {
   dombra: { root: 146.83, scale: [0, 2, 3, 7, 10], wave: "sawtooth", partials: [[1, 1], [1.006, 0.6]], decay: 0.34, cutoff: 4 },
   /** Russia: a balalaika's fast strummed tremolo, in a minor key. */
   balalaika: { root: 246.94, scale: [0, 2, 3, 7, 8], wave: "triangle", partials: [[1, 1], [2, 0.55], [4, 0.2]], decay: 0.26, strikes: 3 },
+  /** India: a sitar string, bent up into the note, in the raga Hamsadhwani. */
+  sitar: { root: 138.59, scale: [0, 2, 4, 7, 11], wave: "sawtooth", partials: [[1, 1], [2.004, 0.5], [3.01, 0.35]], decay: 1.3, bend: 1.6, cutoff: 7 },
 } satisfies Record<string, CurtainVoice>
 
 const NOTES = 15

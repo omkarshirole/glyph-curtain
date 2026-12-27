@@ -26,7 +26,7 @@ test("every voice climbs from its root, left to right, and sounds like no other"
     assert.ok(pitches.at(-1) < 4000)
   }
   const tones = Object.values(VOICES).map((v) => JSON.stringify([v.wave, v.partials, v.decay]))
-  assert.equal(new Set(tones).size, 5)
+  assert.equal(new Set(tones).size, tones.length)
 })
 
 test("a move that lands on a string counts it once", () => {

@@ -31,7 +31,7 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "Sweep your cursor through a curtain of script and play it like an instrument. Five countries, five roofs, five sounds.",
+  "description": "Sweep your cursor through a curtain of script and play it like an instrument. Six countries, six roofs, six sounds.",
   "license": "MIT",
   "homepage": "https://omkarshirole.github.io/glyph-curtain/"
 }

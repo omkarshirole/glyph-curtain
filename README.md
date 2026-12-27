@@ -1,30 +1,29 @@
 # glyph-curtain
 
-Sweep your cursor through a hanging curtain of script and play it like an instrument. Five countries, five hand-coded roofs, five sounds.
+Sweep your cursor through a curtain of script and play it like an instrument. Six countries, each with its own roof, writing and sound.
 
-[![A green-tiled roof with a curtain of Chinese characters, pushed aside by the cursor](docs/preview.webp)](https://omkarshirole.github.io/glyph-curtain/)
+![India's rose sandstone palace with a curtain of Hindi letters, pushed aside by the cursor](docs/preview.webp)
 
-**[Open the live demo](https://omkarshirole.github.io/glyph-curtain/)** and click once to turn the sound on.
+## Play
 
-## Countries
+Click once to turn the sound on, then sweep across the strings. Low notes are on the left, high notes on the right. Change country with the arrow keys or the small cards at each side.
 
-| Country | Sound |
-| --- | --- |
-| Vietnam | Bamboo xylophone |
-| China | Zither |
-| Japan | Temple bell |
-| Kazakhstan | Dombra lute |
-| Russia | Balalaika |
+| Country | Script | Sound |
+| --- | --- | --- |
+| Vietnam | Vietnamese | Bamboo xylophone |
+| China | Chinese | Zither |
+| Japan | Japanese | Temple bell |
+| Kazakhstan | Kazakh | Dombra lute |
+| Russia | Russian | Balalaika |
+| India | Hindi | Sitar |
 
-Switch with the arrow keys or the small cards at each side.
+## Run
 
-## Run it
-
-```sh
-git clone https://github.com/omkarshirole/glyph-curtain.git
-cd glyph-curtain
+```bash
 npm install
 npm run dev
 ```
 
-Built with Next.js, React, TypeScript and Tailwind CSS. [MIT licensed](LICENSE).
+Then open http://localhost:3000.
+
+Built with Next.js, React, TypeScript and Tailwind CSS. [MIT license](LICENSE).
